@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ================================================================
+    NEXCEL PRO — Tienda de Tecnología Reacondicionada
+    Versión mejorada con:
+    ✅ Carrito con localStorage (persistente)
+    ✅ WhatsApp dinámico con resumen del pedido
+    ✅ Buscador en tiempo real
+    ✅ Filtros por categoría, marca y precio
+    ✅ Sección Nosotros con estadísticas animadas
+    ✅ Testimonios con slider automático
+    ✅ SEO completo (meta, OG, semántico)
+    ✅ Google Maps embebido
+    ✅ Lazy loading e imágenes reales (Unsplash)
+    ✅ Micro-interacciones premium
+    ✅ Responsive mejorado
+    ✅ Diseño negro + amarillo mantenido
+  ================================================================ -->
+
+  <!-- SEO BÁSICO -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NEXCEL — Celulares nuevos y reacondicionados certificados. iPhone, Samsung, iPad, Apple Watch con garantía de 12 meses. Envío a todo Colombia." />
+  <meta name="keywords" content="celulares reacondicionados, iPhone usado, Samsung Colombia, comprar celular, tecnología certificada, NEXCEL" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="NEXCEL" />
+
+  <!-- OPEN GRAPH (redes sociales) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nexcel.co/" />
+  <meta property="og:title" content="NEXCEL — El mejor tech al mejor precio" />
+  <meta property="og:description" content="iPhone, Samsung, iPad y más. Equipos certificados con garantía de 12 meses y entrega en todo Colombia." />
+  <meta property="og:image" content="https://nexcel.co/assets/og-image.jpg" />
+
+  <!-- TWITTER CARD -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEXCEL — Tecnología Reacondicionada" />
+  <meta name="twitter:description" content="Celulares certificados al mejor precio en Colombia." />
+
+  <!-- FAVICON SVG inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f5c800'/><text y='.9em' font-size='70' x='50%' text-anchor='middle'>📱</text></svg>" />
+
+  <title>NEXCEL — Tecnología Reacondicionada | Celulares iPhone Samsung Colombia</title>
+
+  <!-- FUENTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================================
+       VARIABLES & RESET GLOBAL
+    ============================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0a0a0a;
+      --white:   #f5f5f0;
+      --yellow:  #f5c800;
+      --yellow2: #ffe566;
+      --gray:    #1a1a1a;
+      --gray2:   #2a2a2a;
+      --muted:   #888;
+      --green:   #25d366;
+      --red:     #e53935;
+      --radius:  14px;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+      --transition: .25s cubic-bezier(.4,0,.2,1);
+      --shadow-yellow: 0 8px 30px rgba(245,200,0,.35);
+      --shadow-card: 0 20px 60px rgba(0,0,0,.5);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a   { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; outline: none; font-family: var(--font-body); background: none; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 3px; }
+
+    /* =============================================================
+       ANNOUNCEMENT BAR
+    ============================================================= */
+    .announcement {
+      background: var(--yellow);
+      color: var(--black);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    /* Ticker animation */
+    .announcement-inner {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+    .announcement-inner span { margin: 0 30px; }
+    @keyframes ticker {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+
+    /* =============================================================
+       NAVBAR
+    ============================================================= */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity var(--transition);
+    }
+    .nav-logo:hover { opacity: .85; }
+    .nav-logo .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--yellow);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 1.1rem;
+    }
+    .nav-logo .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      letter-spacing: .06em;
+    }
+    .nav-logo .logo-text span { color: var(--yellow); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      color: var(--muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--yellow);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* Barra de búsqueda en navbar */
+    .nav-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .nav-search input {
+      background: var(--gray2);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: 100px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: .82rem;
+      padding: 8px 40px 8px 16px;
+      width: 220px;
+      outline: none;
+      transition: border-color var(--transition), width var(--transition);
+    }
+    .nav-search input::placeholder { color: var(--muted); }
+    .nav-search input:focus { border-color: rgba(245,200,0,.5); width: 260px; }
+    .nav-search-icon {
+      position: absolute;
+      right: 12px;
+      color: var(--muted);
+      font-size: .9rem;
+      pointer-events: none;
+    }
+
+    /* Resultados dropdown de búsqueda */
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 320px;
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: none;
+      z-index: 200;
+    }
+    .search-dropdown.open { display: block; }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: background var(--transition);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--gray2); }
+    .search-result-img {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--gray2);
+      flex-shrink: 0;
+    }
+    .search-result-info .sri-name { font-size: .85rem; font-weight: 600; }
+    .search-result-info .sri-price { font-size: .8rem; color: var(--yellow); font-family: var(--font-display); }
+    .search-no-results { padding: 20px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-icon-btn {
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.15rem;
+      padding: 8px;
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+      position: relative;
+    }
+    .nav-icon-btn:hover { color: var(--white); background: var(--gray2); }
+    .cart-badge {
+      position: absolute;
+      top: 2px; right: 2px;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: .58rem;
+      font-weight: 700;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      transition: transform var(--transition);
+    }
+    .cart-badge.bump { animation: badge-bump .3s cubic-bezier(.4,0,.2,1); }
+    @keyframes badge-bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.5)} }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 6px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: var(--transition); }
+
+    /* =============================================================
+       MOBILE MENU
+    ============================================================= */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.97);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: var(--font-display); font-size: 2.8rem; letter-spacing: .04em; color: var(--white); transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--yellow); }
+    .mobile-close { position: absolute; top: 24px; right: 24px; color: var(--white); font-size: 2rem; padding: 8px; }
+
+    /* Mobile search */
+    .mobile-search-wrap {
+      width: 80%;
+      position: relative;
+      margin-top: -10px;
+    }
+    .mobile-search-wrap input {
+      width: 100%;
+      background: var(--gray2);
+      border: 1.5px solid rgba(255,255,255,.12);
+      border-radius: 100px;
+      color: var(--white);
+      font-size: .9rem;
+      padding: 12px 20px;
+      outline: none;
+      font-family: var(--font-body);
+    }
+
+    /* =============================================================
+       HERO SECTION
+    ============================================================= */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 60px 5vw;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 60vw; height: 80vh;
+      background: radial-gradient(ellipse at 60% 40%, rgba(245,200,0,.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%; left: -5%;
+      width: 40vw; height: 50vh;
+      background: radial-gradient(ellipse, rgba(245,200,0,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,200,0,.12);
+      border: 1px solid rgba(245,200,0,.3);
+      color: var(--yellow);
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 24px;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-tag::before { content: '●'; font-size: .5rem; }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      margin-bottom: 20px;
+      animation: fadeUp .6s .1s ease both;
+    }
+    .hero h1 em { font-style: normal; color: var(--yellow); display: block; }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1rem; max-width: 420px;
+      margin-bottom: 36px; line-height: 1.7;
+      animation: fadeUp .6s .2s ease both;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp .6s .3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+      font-size: .88rem; font-weight: 700;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: 14px 28px; border-radius: 100px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary:hover {
+      background: var(--yellow2);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-yellow);
+    }
+
+    .btn-outline {
+      background: transparent; color: var(--white);
+      font-size: .88rem; font-weight: 600; letter-spacing: .04em;
+      padding: 14px 28px; border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,.2);
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--yellow); background: rgba(245,200,0,.08); }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      animation: fadeUp .6s .4s ease both;
+    }
+    .hero-stat .num {
+      font-family: var(--font-display);
+      font-size: 2.2rem; line-height: 1; color: var(--yellow);
+    }
+    .hero-stat .lbl { font-size: .75rem; color: var(--muted); letter-spacing: .04em; margin-top: 4px; }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp .7s .15s ease both;
+    }
+    .hero-phone-showcase { position: relative; width: 340px; height: 520px; }
+
+    .phone-card {
+      position: absolute;
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 24px; padding: 18px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.5);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .phone-card:hover { transform: translateY(-8px) rotate(0deg) !important; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+    .phone-card.main {
+      width: 220px; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); z-index: 3;
+    }
+    .phone-card.left {
+      width: 160px; top: 55%; left: -10px;
+      transform: translateY(-50%) rotate(-8deg); opacity: .75; z-index: 2;
+    }
+    .phone-card.right {
+      width: 160px; top: 45%; right: -20px;
+      transform: translateY(-50%) rotate(6deg); opacity: .75; z-index: 2;
+    }
+    /* Imágenes reales en hero */
+    .phone-img-real {
+      width: 100%; border-radius: 12px;
+      object-fit: cover; display: block;
+    }
+    .phone-card.main .phone-img-real { height: 130px; }
+    .phone-card.left .phone-img-real,
+    .phone-card.right .phone-img-real { height: 80px; }
+    .phone-card .phone-name { font-size: .78rem; font-weight: 600; margin-top: 10px; }
+    .phone-card .phone-price { font-family: var(--font-display); font-size: 1.2rem; color: var(--yellow); margin-top: 4px; }
+    .phone-card.left .phone-name, .phone-card.right .phone-name { font-size: .7rem; }
+    .phone-card.left .phone-price, .phone-card.right .phone-price { font-size: 1rem; }
+    .phone-badge {
+      position: absolute; top: -10px; right: -10px;
+      background: var(--yellow); color: var(--black);
+      font-size: .65rem; font-weight: 800; padding: 4px 10px;
+      border-radius: 100px; letter-spacing: .05em;
+    }
+    .float-el {
+      position: absolute;
+      background: var(--gray2); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 10px 14px;
+      font-size: .75rem; font-weight: 600;
+      animation: float 4s ease-in-out infinite;
+    }
+    .float-el.top-left { top: 10%; left: -30px; animation-delay: 0s; }
+    .float-el.bottom-right { bottom: 12%; right: -20px; animation-delay: 2s; }
+    .float-el .fe-icon { font-size: 1.1rem; margin-bottom: 2px; }
+    .float-el .fe-text { color: var(--muted); }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    /* =============================================================
+       SECTION HELPERS
+    ============================================================= */
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05; margin-bottom: 40px;
+    }
+    .section-title span { color: var(--yellow); }
+
+    /* =============================================================
+       FILTROS DE BÚSQUEDA Y CATEGORÍAS
+    ============================================================= */
+    .categories { padding: 80px 5vw; border-top: 1px solid rgba(255,255,255,.06); }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    .cat-card {
+      background: var(--gray); border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius); padding: 24px 16px;
+      text-align: center; cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(245,200,0,.08), transparent);
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .cat-card:hover { transform: translateY(-6px); border-color: rgba(245,200,0,.4); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-card.active { border-color: var(--yellow); background: rgba(245,200,0,.08); }
+    .cat-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+    .cat-name { font-size: .82rem; font-weight: 600; letter-spacing: .03em; }
+    .cat-count { font-size: .7rem; color: var(--muted); margin-top: 4px; }
+
+    /* Filtros de precio y marca */
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 5vw 40px;
+      flex-wrap: wrap;
+    }
+    .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-label { font-size: .75rem; font-weight: 700; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .filter-btn {
+      background: var(--gray2); color: var(--muted);
+      font-size: .78rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 100px;
+      border: 1px solid rgba(255,255,255,.08);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--yellow); color: var(--black); border-color: var(--yellow);
+    }
+    .filter-divider { width: 1px; height: 24px; background: rgba(255,255,255,.1); }
+    .filters-reset {
+      margin-left: auto;
+      font-size: .78rem; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: color var(--transition);
+    }
+    .filters-reset:hover { color: var(--yellow); }
+
+    /* =============================================================
+       PRODUCTS GRID
+    ============================================================= */
+    .products { padding: 0 5vw 80px; }
+    .products-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 36px; flex-wrap: wrap; gap: 20px;
+    }
+    .see-all {
+      font-size: .82rem; font-weight: 600; color: var(--yellow);
+      letter-spacing: .04em; display: flex; align-items: center; gap: 6px;
+      transition: gap var(--transition);
+    }
+    .see-all:hover { gap: 10px; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(245,200,0,.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+
+    /* Imagen real del producto */
+    .product-img {
+      position: relative;
+      background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+      height: 200px;
+      overflow: hidden;
+    }
+    .product-img-real {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .product-card:hover .product-img-real { transform: scale(1.06); }
+
+    .product-tag {
+      position: absolute; top: 12px; left: 12px;
+      font-size: .65rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+      z-index: 2;
+    }
+    .product-tag.new    { background: var(--yellow); color: var(--black); }
+    .product-tag.sale   { background: var(--red); color: #fff; }
+    .product-tag.refurb { background: var(--gray2); color: var(--white); border: 1px solid rgba(255,255,255,.2); }
+
+    .product-wishlist {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(0,0,0,.5); backdrop-filter: blur(8px);
+      color: var(--white); width: 34px; height: 34px;
+      border-radius: 50%; font-size: .9rem;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.12);
+      transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+      z-index: 2;
+    }
+    .product-wishlist:hover { transform: scale(1.1); border-color: #e53935; color: #e53935; }
+    .product-wishlist.active { background: #e53935; color: #fff; border-color: #e53935; }
+
+    .product-info { padding: 16px; }
+    .product-brand { font-size: .68rem; color: var(--muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .product-name { font-size: .9rem; font-weight: 600; margin-top: 4px; line-height: 1.3; }
+    .product-rating { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .stars { color: var(--yellow); font-size: .85rem; letter-spacing: 1px; }
+    .rating-count { font-size: .72rem; color: var(--muted); }
+    .product-price-row {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-top: 14px; gap: 8px;
+    }
+    .product-price { font-family: var(--font-display); font-size: 1.3rem; color: var(--white); line-height: 1; }
+    .product-old-price { font-size: .72rem; color: var(--muted); text-decoration: line-through; margin-top: 2px; }
+    .add-cart-btn {
+      background: var(--yellow); color: var(--black);
+      font-size: .75rem; font-weight: 800; letter-spacing: .04em;
+      padding: 9px 16px; border-radius: 8px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+    .add-cart-btn:hover {
+      background: var(--yellow2);
+      transform: scale(1.04);
+      box-shadow: 0 4px 16px rgba(245,200,0,.4);
+    }
+    .add-cart-btn:active { transform: scale(.97); }
+
+    /* Sin resultados */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+    .no-results .nr-icon { font-size: 3rem; margin-bottom: 16px; }
+    .no-results p { font-size: .9rem; }
+
+    /* =============================================================
+       NOSOTROS SECTION
+    ============================================================= */
+    .nosotros {
+      padding: 100px 5vw;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .nosotros-img-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .nosotros-img-wrap img {
+      width: 100%; height: 450px;
+      object-fit: cover; border-radius: 20px;
+      filter: brightness(.85);
+    }
+    .nosotros-img-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: var(--yellow); color: var(--black);
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700;
+      padding: 12px 20px; border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    }
+
+    .nosotros-content .section-title { margin-bottom: 20px; }
+    .nosotros-desc { color: var(--muted); font-size: .92rem; line-height: 1.8; margin-bottom: 32px; }
+
+    .nosotros-cards {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 36px;
+    }
+    .nosotros-card {
+      background: var(--gray); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px; padding: 20px;
+      transition: border-color var(--transition);
+    }
+    .nosotros-card:hover { border-color: rgba(245,200,0,.3); }
+    .nosotros-card-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .nosotros-card h4 { font-size: .88rem; font-weight: 700; margin-bottom: 6px; color: var(--yellow); }
+    .nosotros-card p { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+
+    /* Estadísticas animadas */
+    .nosotros-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; text-align: center;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 28px;
+    }
+    .ns-stat .ns-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem; color: var(--yellow); line-height: 1;
+    }
+    .ns-stat .ns-lbl { font-size: .75rem; color: var(--muted); margin-top: 4px; }
+
+    /* =============================================================
+       PROMOCIONES
+    ============================================================= */
+    .promotions { padding: 0 5vw 80px; }
+    .promos-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+    .promo-card {
+      background: var(--gray);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .promo-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+    .promo-card.big { border-color: rgba(245,200,0,.2); }
+    .promo-card.sm1 { border-color: rgba(100,100,255,.2); }
+    .promo-card.sm2 { border-color: rgba(50,200,50,.2); }
+    .promo-card .bg-glow {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .promo-card.big .bg-glow { background: radial-gradient(ellipse at 70% 30%, rgba(245,200,0,.2) 0%, transparent 60%); }
+    .promo-card.sm1 .bg-glow { background: radial-gradient(ellipse at 70% 30%, rgba(100,100,255,.2) 0%, transparent 60%); }
+    .promo-card.sm2 .bg-glow { background: radial-gradient(ellipse at 70% 30%, rgba(50,200,50,.15) 0%, transparent 60%); }
+    .promo-emoji { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 5rem; opacity: .7; }
+    .promo-card.sm1 .promo-emoji, .promo-card.sm2 .promo-emoji { font-size: 3.5rem; }
+    .promo-content { position: relative; z-index: 1; }
+    .promo-tag { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
+    .promo-card.sm1 .promo-tag { color: #a0a0ff; }
+    .promo-card.sm2 .promo-tag { color: #50c850; }
+    .promo-title { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; margin-bottom: 10px; }
+    .promo-card.sm1 .promo-title, .promo-card.sm2 .promo-title { font-size: 1.3rem; }
+    .promo-desc { font-size: .8rem; color: rgba(255,255,255,.6); margin-bottom: 16px; }
+    .promo-btn {
+      display: inline-block; background: var(--yellow); color: var(--black);
+      font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      padding: 9px 18px; border-radius: 100px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .promo-btn:hover { opacity: .85; transform: scale(1.04); }
+    .promo-card.sm1 .promo-btn { background: #a0a0ff; }
+    .promo-card.sm2 .promo-btn { background: #50c850; }
+    .promos-right { display: flex; flex-direction: column; gap: 20px; }
+
+    /* =============================================================
+       TESTIMONIOS SLIDER
+    ============================================================= */
+    .testimonials {
+      padding: 80px 5vw;
+      border-top: 1px solid rgba(255,255,255,.06);
+      overflow: hidden;
+    }
+    .testimonials-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+    }
+    .testimonials-controls { display: flex; gap: 8px; }
+    .tctl-btn {
+      background: var(--gray2); color: var(--white);
+      width: 40px; height: 40px; border-radius: 50%;
+      font-size: 1rem; display: grid; place-items: center;
+      border: 1px solid rgba(255,255,255,.1);
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .tctl-btn:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+
+    .testimonials-track-wrap { overflow: hidden; }
+    .testimonials-track {
+      display: flex;
+      gap: 20px;
+      transition: transform .5s cubic-bezier(.4,0,.2,1);
+    }
+    .testimonial-card {
+      flex: 0 0 calc(33.33% - 14px);
+      background: var(--gray);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 20px;
+      padding: 28px;
+      transition: border-color var(--transition);
+    }
+    .testimonial-card:hover { border-color: rgba(245,200,0,.3); }
+    .tc-stars { color: var(--yellow); font-size: 1rem; letter-spacing: 2px; margin-bottom: 16px; }
+    .tc-text { font-size: .88rem; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .tc-author { display: flex; align-items: center; gap: 12px; }
+    .tc-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--yellow);
+      background: var(--gray2);
+      font-size: 1.3rem;
+      display: grid; place-items: center;
+    }
+    .tc-name { font-size: .88rem; font-weight: 700; }
+    .tc-location { font-size: .73rem; color: var(--muted); margin-top: 2px; }
+    .tc-product { font-size: .72rem; color: var(--yellow); margin-top: 4px; }
+
+    /* Dots */
+    .testimonials-dots { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
+    .tdot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gray2); border: 1px solid rgba(255,255,255,.15);
+      cursor: pointer; transition: background var(--transition), transform var(--transition);
+    }
+    .tdot.active { background: var(--yellow); transform: scale(1.3); }
+
+    /* =============================================================
+       TRUST BADGES
+    ============================================================= */
+    .trust {
+      padding: 50px 5vw;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 16px; }
+    .trust-icon { font-size: 2rem; flex-shrink: 0; }
+    .trust-text strong { display: block; font-size: .88rem; font-weight: 700; margin-bottom: 2px; }
+    .trust-text span { font-size: .75rem; color: var(--muted); }
+
+    /* =============================================================
+       MAPA
+    ============================================================= */
+    .mapa-section {
+      padding: 80px 5vw;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .mapa-section .section-title { margin-bottom: 12px; }
+    .mapa-section .section-sub { color: var(--muted); font-size: .9rem; margin-bottom: 36px; }
+    .mapa-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .mapa-info {
+      background: var(--gray); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 20px; padding: 32px;
+    }
+    .mapa-info h4 {
+      font-family: var(--font-display);
+      font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .mapa-dato {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .mapa-dato-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .mapa-dato-text strong { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 2px; }
+    .mapa-dato-text span { font-size: .8rem; color: var(--muted); }
+    .mapa-wa-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--green); color: #fff;
+      font-size: .85rem; font-weight: 700;
+      padding: 14px; border-radius: 12px; width: 100%;
+      margin-top: 8px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .mapa-wa-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+    .mapa-iframe-wrap {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow-card);
+      height: 380px;
+    }
+    .mapa-iframe-wrap iframe {
+      width: 100%; height: 100%;
+      border: none; display: block;
+      filter: grayscale(.3) invert(.85) hue-rotate(180deg) saturate(.7) brightness(.9);
+    }
+
+    /* =============================================================
+       NEWSLETTER
+    ============================================================= */
+    .newsletter {
+      padding: 80px 5vw;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(245,200,0,.06) 0%, transparent 50%, rgba(245,200,0,.04) 100%);
+    }
+    .newsletter .section-title { margin-bottom: 12px; }
+    .newsletter p { color: var(--muted); font-size: .9rem; margin-bottom: 32px; max-width: 420px; margin-left: auto; margin-right: auto; }
+    .newsletter-form { display: flex; gap: 0; max-width: 420px; margin: 0 auto; }
+    .newsletter-form input {
+      flex: 1; background: var(--gray);
+      border: 1.5px solid rgba(255,255,255,.12); border-right: none;
+      color: var(--white); font-family: var(--font-body); font-size: .88rem;
+      padding: 14px 18px; border-radius: 100px 0 0 100px; outline: none;
+      transition: border-color var(--transition);
+    }
+    .newsletter-form input::placeholder { color: var(--muted); }
+    .newsletter-form input:focus { border-color: rgba(245,200,0,.5); }
+    .newsletter-form button {
+      background: var(--yellow); color: var(--black);
+      font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      padding: 14px 24px; border-radius: 0 100px 100px 0;
+      transition: background var(--transition); white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--yellow2); }
+
+    /* =============================================================
+       FOOTER
+    ============================================================= */
+    footer {
+      background: var(--gray);
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 60px 5vw 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.8rem; letter-spacing: .06em; margin-bottom: 14px;
+    }
+    .footer-brand .logo-text span { color: var(--yellow); }
+    .footer-brand p { font-size: .82rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 36px; height: 36px; background: var(--gray2);
+      border: 1px solid rgba(255,255,255,.1); border-radius: 8px;
+      display: grid; place-items: center; font-size: .9rem;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .social-link:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); transform: translateY(-3px); }
+    .footer-col h4 { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--white); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: .82rem; color: var(--muted); transition: color var(--transition); }
+    .footer-col a:hover { color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07); padding-top: 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: .75rem; color: var(--muted); }
+    .footer-bottom a { color: var(--yellow); }
+    .footer-payment { display: flex; gap: 8px; }
+    .pay-badge {
+      background: var(--gray2); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px; padding: 4px 10px; font-size: .7rem; font-weight: 600; color: var(--muted);
+    }
+
+    /* =============================================================
+       CART SIDEBAR
+    ============================================================= */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.6);
+      z-index: 900; opacity: 0; pointer-events: none; transition: opacity var(--transition);
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-sidebar {
+      position: fixed; top: 0; right: 0;
+      width: 400px; max-width: 95vw; height: 100%;
+      background: var(--gray); border-left: 1px solid rgba(255,255,255,.1);
+      z-index: 901;
+      transform: translateX(100%);
+      transition: transform .35s cubic-bezier(.4,0,.2,1);
+      display: flex; flex-direction: column;
+    }
+    .cart-sidebar.open { transform: translateX(0); }
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 22px 18px; border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .cart-header h3 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .04em; }
+    .cart-total-count {
+      background: var(--yellow); color: var(--black);
+      font-size: .7rem; font-weight: 800; padding: 2px 8px; border-radius: 100px; margin-left: 8px;
+    }
+    .cart-close-btn {
+      background: var(--gray2); color: var(--white);
+      width: 34px; height: 34px; border-radius: 8px;
+      font-size: 1.1rem; display: grid; place-items: center;
+      transition: background var(--transition);
+    }
+    .cart-close-btn:hover { background: #333; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 22px; }
+    .cart-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%;
+      color: var(--muted); text-align: center; gap: 12px;
+    }
+    .cart-empty .empty-icon { font-size: 3.5rem; }
+    .cart-empty p { font-size: .88rem; }
+    .cart-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+      animation: fadeUp .2s ease;
+    }
+    .ci-img {
+      width: 60px; height: 60px; border-radius: 12px;
+      object-fit: cover; background: var(--gray2); flex-shrink: 0;
+    }
+    .ci-info { flex: 1; }
+    .ci-brand { font-size: .68rem; color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .ci-name { font-size: .85rem; font-weight: 600; margin-top: 2px; }
+    .ci-price { font-family: var(--font-display); font-size: 1.1rem; color: var(--yellow); margin-top: 4px; }
+    .ci-qty { display: flex; align-items: center; gap: 8px; }
+    .ci-qty button {
+      width: 26px; height: 26px; background: var(--gray2); color: var(--white);
+      border-radius: 6px; font-size: .9rem; display: grid; place-items: center;
+      transition: background var(--transition); cursor: pointer; border: none;
+    }
+    .ci-qty button:hover { background: var(--yellow); color: var(--black); }
+    .ci-qty span { font-size: .9rem; font-weight: 600; min-width: 18px; text-align: center; }
+    .ci-remove { background: none; color: var(--muted); font-size: 1rem; padding: 4px; transition: color var(--transition); cursor: pointer; border: none; }
+    .ci-remove:hover { color: var(--red); }
+
+    .cart-footer {
+      padding: 18px 22px 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .cart-subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .cart-subtotal .lbl { font-size: .82rem; color: var(--muted); }
+    .cart-subtotal .val { font-family: var(--font-display); font-size: 1.6rem; }
+    .checkout-btn {
+      width: 100%; background: var(--yellow); color: var(--black);
+      font-size: .88rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      padding: 16px; border-radius: 12px; cursor: pointer; border: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .checkout-btn:hover { background: var(--yellow2); transform: scale(1.01); }
+    .cart-wa-btn {
+      width: 100%; margin-top: 10px;
+      background: var(--green); color: #fff;
+      font-size: .82rem; font-weight: 700; letter-spacing: .04em;
+      padding: 13px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; border: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .cart-wa-btn:hover { background: #1ebe5d; transform: scale(1.01); }
+
+    /* =============================================================
+       USER MODAL
+    ============================================================= */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.7);
+      z-index: 920; display: grid; place-items: center;
+      opacity: 0; pointer-events: none; transition: opacity var(--transition);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .user-modal {
+      background: var(--gray); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px; padding: 36px; width: 360px; max-width: 92vw;
+      transform: translateY(20px) scale(.97);
+      transition: transform .3s cubic-bezier(.4,0,.2,1);
+    }
+    .modal-overlay.open .user-modal { transform: translateY(0) scale(1); }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+    .modal-top h3 { font-family: var(--font-display); font-size: 1.6rem; }
+    .modal-close { background: var(--gray2); color: var(--white); width: 32px; height: 32px; border-radius: 8px; font-size: 1rem; display: grid; place-items: center; transition: background var(--transition); cursor: pointer; border: none; }
+    .modal-close:hover { background: #333; }
+    .modal-tabs { display: flex; gap: 0; margin-bottom: 24px; background: var(--gray2); border-radius: 10px; padding: 4px; }
+    .modal-tab { flex: 1; padding: 9px; font-size: .82rem; font-weight: 700; letter-spacing: .04em; border-radius: 8px; color: var(--muted); transition: background var(--transition), color var(--transition); cursor: pointer; border: none; }
+    .modal-tab.active { background: var(--yellow); color: var(--black); }
+    .modal-field { margin-bottom: 16px; }
+    .modal-field label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: .05em; text-transform: uppercase; }
+    .modal-field input {
+      width: 100%; background: var(--gray2); border: 1.5px solid rgba(255,255,255,.1);
+      color: var(--white); font-family: var(--font-body); font-size: .88rem;
+      padding: 12px 14px; border-radius: 10px; outline: none;
+      transition: border-color var(--transition);
+    }
+    .modal-field input:focus { border-color: rgba(245,200,0,.5); }
+    .modal-submit { width: 100%; background: var(--yellow); color: var(--black); font-size: .88rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 14px; border-radius: 10px; margin-top: 6px; transition: background var(--transition); cursor: pointer; border: none; }
+    .modal-submit:hover { background: var(--yellow2); }
+    .modal-wa { width: 100%; margin-top: 12px; background: var(--green); color: #fff; font-size: .82rem; font-weight: 700; padding: 13px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background var(--transition); cursor: pointer; border: none; }
+    .modal-wa:hover { background: #1ebe5d; }
+    .modal-pane { display: none; }
+    .modal-pane.active { display: block; }
+
+    /* =============================================================
+       WHATSAPP FLOTANTE
+    ============================================================= */
+    .wa-float {
+      position: fixed; bottom: 100px; right: 24px; z-index: 800;
+      background: var(--green); color: #fff;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 1.5rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      animation: pulse-wa 2s ease-in-out infinite;
+      transition: transform var(--transition);
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float .wa-tooltip {
+      position: absolute; right: 66px; top: 50%; transform: translateY(-50%);
+      background: var(--gray); border: 1px solid rgba(255,255,255,.12);
+      color: var(--white); font-size: .75rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; white-space: nowrap;
+      opacity: 0; pointer-events: none; transition: opacity var(--transition);
+    }
+    .wa-float:hover .wa-tooltip { opacity: 1; }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.5); }
+      50%       { box-shadow: 0 6px 36px rgba(37,211,102,.8); }
+    }
+
+    /* =============================================================
+       CHATBOT
+    ============================================================= */
+    .chat-float-btn {
+      position: fixed; bottom: 28px; right: 24px; z-index: 800;
+      background: var(--yellow); color: var(--black);
+      width: 56px; height: 56px; border-radius: 50%; font-size: 1.5rem;
+      display: grid; place-items: center;
+      box-shadow: 0 6px 24px rgba(245,200,0,.45);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .chat-float-btn:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(245,200,0,.6); }
+    .chatbot-window {
+      position: fixed; bottom: 96px; right: 24px; z-index: 801;
+      width: 320px; background: var(--gray); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.6);
+      display: none; flex-direction: column; animation: fadeUp .25s ease;
+    }
+    .chatbot-window.open { display: flex; }
+    .chatbot-header { background: var(--yellow); color: var(--black); padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+    .chatbot-avatar { width: 36px; height: 36px; background: var(--black); border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; }
+    .chatbot-header-info strong { display: block; font-size: .88rem; font-weight: 800; }
+    .chatbot-header-info span { font-size: .7rem; opacity: .75; }
+    .chatbot-header-close { margin-left: auto; background: rgba(0,0,0,.15); color: var(--black); width: 28px; height: 28px; border-radius: 50%; font-size: .85rem; display: grid; place-items: center; transition: background var(--transition); cursor: pointer; border: none; }
+    .chatbot-header-close:hover { background: rgba(0,0,0,.3); }
+    .chatbot-messages { flex: 1; max-height: 280px; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-msg { max-width: 80%; padding: 10px 13px; border-radius: 14px; font-size: .82rem; line-height: 1.5; animation: fadeUp .2s ease; }
+    .chat-msg.bot { background: var(--gray2); border: 1px solid rgba(255,255,255,.08); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .chat-msg.user { background: var(--yellow); color: var(--black); align-self: flex-end; border-bottom-right-radius: 4px; font-weight: 600; }
+    .chatbot-quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+    .quick-reply { background: var(--gray2); border: 1px solid rgba(255,255,255,.12); color: var(--white); font-size: .72rem; font-weight: 600; padding: 6px 12px; border-radius: 100px; cursor: pointer; transition: background var(--transition), border-color var(--transition); }
+    .quick-reply:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+    .chatbot-input-row { display: flex; gap: 0; padding: 12px; border-top: 1px solid rgba(255,255,255,.08); }
+    .chatbot-input { flex: 1; background: var(--gray2); border: 1.5px solid rgba(255,255,255,.1); border-right: none; color: var(--white); font-family: var(--font-body); font-size: .82rem; padding: 10px 14px; border-radius: 10px 0 0 10px; outline: none; transition: border-color var(--transition); }
+    .chatbot-input:focus { border-color: rgba(245,200,0,.4); }
+    .chatbot-send { background: var(--yellow); color: var(--black); font-size: 1.1rem; padding: 10px 14px; border-radius: 0 10px 10px 0; transition: background var(--transition); cursor: pointer; border: none; }
+    .chatbot-send:hover { background: var(--yellow2); }
+    .typing-indicator { display: flex; gap: 4px; align-items: center; padding: 10px 13px; background: var(--gray2); border-radius: 14px; border-bottom-left-radius: 4px; align-self: flex-start; animation: fadeUp .2s ease; }
+    .typing-indicator span { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: bounce-dot .9s ease infinite; }
+    .typing-indicator span:nth-child(2) { animation-delay: .15s; }
+    .typing-indicator span:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce-dot { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+
+    /* =============================================================
+       ANIMATIONS
+    ============================================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Intersection observer animation */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =============================================================
+       RESPONSIVE
+    ============================================================= */
+    @media (max-width: 1200px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 1100px) {
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-search input { width: 180px; }
+      .nav-search input:focus { width: 200px; }
+    }
+    @media (max-width: 960px) {
+      .nosotros { grid-template-columns: 1fr; }
+      .mapa-wrap { grid-template-columns: 1fr; }
+      .mapa-iframe-wrap { height: 280px; }
+      .promos-grid { grid-template-columns: 1fr; }
+      .promos-right { flex-direction: row; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .trust { grid-template-columns: 1fr 1fr; }
+      .testimonial-card { flex: 0 0 calc(50% - 10px); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-search { display: none; }
+      .hamburger { display: flex; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+      .promos-right { flex-direction: column; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 40px; }
+      .hero-visual { order: -1; }
+      .hero-phone-showcase { width: 280px; height: 380px; }
+      .nosotros-cards { grid-template-columns: 1fr; }
+      .nosotros-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .trust { grid-template-columns: 1fr; }
+      .testimonial-card { flex: 0 0 100%; }
+      .filters-bar { gap: 10px; }
+      .hero-stats { gap: 20px; }
+      .nosotros-stats { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================== ANNOUNCEMENT TICKER ================== -->
+  <div class="announcement" aria-label="Anuncios">
+    <div class="announcement-inner">
+      <span>🔥 Envío gratis en compras mayores a $500.000</span>
+      <span>|</span>
+      <span>⚡ Garantía de 12 meses en todos los equipos</span>
+      <span>|</span>
+      <span>✅ Hasta 24 cuotas sin interés con Visa y Mastercard</span>
+      <span>|</span>
+      <span>📦 Envíos a todo Colombia en 24-48 horas</span>
+      <span>|</span>
+      <span>💚 Equipos reacondicionados certificados por expertos</span>
+    </div>
+  </div>
+
+  <!-- ================== NAVBAR ================== -->
+  <nav role="navigation" aria-label="Navegación principal">
+    <a href="#" class="nav-logo" aria-label="NEXCEL - Inicio">
+      <div class="logo-icon" aria-hidden="true">📱</div>
+      <div class="logo-text">NEX<span>CEL</span></div>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#" class="active">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#promociones">Promociones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <!-- Buscador desktop -->
+    <div class="nav-search" id="nav-search-wrap">
+      <input
+        type="search"
+        id="nav-search-input"
+        placeholder="🔍  Buscar producto..."
+        autocomplete="off"
+        aria-label="Buscar productos"
+      />
+      <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="Resultados de búsqueda"></div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="user-btn" title="Mi cuenta" aria-label="Mi cuenta">👤</button>
+      <button class="nav-icon-btn" title="Carrito de compras" id="cart-btn" aria-label="Abrir carrito">
+        🛒
+        <span class="cart-badge" id="cart-count" aria-label="0 productos en carrito">0</span>
+      </button>
+      <button class="hamburger" id="hamburger-btn" title="Abrir menú" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú móvil">
+    <button class="mobile-close" id="close-menu" aria-label="Cerrar menú">✕</button>
+    <div class="mobile-search-wrap">
+      <input type="search" id="mobile-search-input" placeholder="🔍  Buscar producto..." />
+    </div>
+    <a href="#" onclick="closeMobileMenu()">Inicio</a>
+    <a href="#productos" onclick="closeMobileMenu()">Productos</a>
+    <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
+    <a href="#promociones" onclick="closeMobileMenu()">Promociones</a>
+    <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+  </div>
+
+  <!-- ================== CART OVERLAY + SIDEBAR ================== -->
+  <div class="cart-overlay" id="cart-overlay" role="presentation"></div>
+  <aside class="cart-sidebar" id="cart-sidebar" role="complementary" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <h3>Tu carrito <span class="cart-total-count" id="cart-sidebar-count">0</span></h3>
+      <button class="cart-close-btn" id="cart-close" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items-list">
+      <div class="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <p>Tu carrito está vacío.<br>¡Agrega productos para empezar!</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-subtotal">
+        <span class="lbl">Total</span>
+        <span class="val" id="cart-total">$0</span>
+      </div>
+      <!-- Botón "Finalizar compra" dispara WhatsApp dinámico -->
+      <button class="checkout-btn" id="checkout-btn">Finalizar compra →</button>
+      <button class="cart-wa-btn" id="cart-wa-btn">💬 Pedir por WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- ================== USER MODAL ================== -->
+  <div class="modal-overlay" id="user-modal-overlay" role="dialog" aria-modal="true" aria-label="Mi cuenta">
+    <div class="user-modal">
+      <div class="modal-top">
+        <h3>Mi cuenta</h3>
+        <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" role="tab" onclick="switchTab('login')">Iniciar sesión</button>
+        <button class="modal-tab" role="tab" onclick="switchTab('register')">Registrarme</button>
+      </div>
+      <div class="modal-pane active" id="pane-login" role="tabpanel">
+        <div class="modal-field">
+          <label for="login-email">Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="tu@correo.com" autocomplete="email" />
+        </div>
+        <div class="modal-field">
+          <label for="login-pass">Contraseña</label>
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button class="modal-submit">Iniciar sesión</button>
+        <a href="https://wa.me/573001234567?text=Hola!%20Necesito%20ayuda%20con%20mi%20cuenta." target="_blank" rel="noopener" class="modal-wa">💬 Ayuda por WhatsApp</a>
+      </div>
+      <div class="modal-pane" id="pane-register" role="tabpanel">
+        <div class="modal-field">
+          <label for="reg-name">Nombre completo</label>
+          <input type="text" id="reg-name" placeholder="Tu nombre" autocomplete="name" />
+        </div>
+        <div class="modal-field">
+          <label for="reg-email">Correo electrónico</label>
+          <input type="email" id="reg-email" placeholder="tu@correo.com" autocomplete="email" />
+        </div>
+        <div class="modal-field">
+          <label for="reg-pass">Contraseña</label>
+          <input type="password" id="reg-pass" placeholder="••••••••" autocomplete="new-password" />
+        </div>
+        <button class="modal-submit">Crear cuenta</button>
+        <a href="https://wa.me/573001234567?text=Hola!%20Quiero%20registrarme%20en%20NEXCEL." target="_blank" rel="noopener" class="modal-wa">💬 Registrarme por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== WHATSAPP FLOTANTE ================== -->
+  <a href="https://wa.me/573001234567?text=Hola!%20Quiero%20saber%20más%20sobre%20los%20celulares%20de%20NEXCEL." target="_blank" rel="noopener" class="wa-float" title="Escríbenos por WhatsApp" aria-label="WhatsApp">
+    💬<span class="wa-tooltip">¡Escríbenos por WhatsApp!</span>
+  </a>
+
+  <!-- ================== CHATBOT ================== -->
+  <button class="chat-float-btn" id="chat-float-btn" aria-label="Abrir chat de soporte">🤖</button>
+  <div class="chatbot-window" id="chatbot-window" role="dialog" aria-label="Chat con NexBot">
+    <div class="chatbot-header">
+      <div class="chatbot-avatar" aria-hidden="true">🤖</div>
+      <div class="chatbot-header-info">
+        <strong>NexBot</strong>
+        <span>● En línea ahora</span>
+      </div>
+      <button class="chatbot-header-close" id="chatbot-close" aria-label="Cerrar chat">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite"></div>
+    <div class="chatbot-quick-replies" id="quick-replies">
+      <button class="quick-reply" onclick="sendQuick('Ver promociones')">🔥 Promociones</button>
+      <button class="quick-reply" onclick="sendQuick('¿Tienen garantía?')">🛡️ Garantía</button>
+      <button class="quick-reply" onclick="sendQuick('Métodos de pago')">💳 Pagos</button>
+      <button class="quick-reply" onclick="sendQuick('Hablar con un asesor')">👤 Asesor</button>
+    </div>
+    <div class="chatbot-input-row">
+      <input class="chatbot-input" id="chatbot-input" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter')sendChatMessage()" aria-label="Mensaje al chatbot" />
+      <button class="chatbot-send" onclick="sendChatMessage()" aria-label="Enviar mensaje">➤</button>
+    </div>
+  </div>
+
+  <!-- ================== HERO ================== -->
+  <section class="hero" aria-label="Portada principal">
+    <div class="hero-content">
+      <div class="hero-tag">✦ Tecnología Reacondicionada &amp; Nueva</div>
+      <h1>
+        El mejor tech
+        <em>al mejor precio.</em>
+      </h1>
+      <p class="hero-desc">
+        iPhone, Samsung, iPad y más. Equipos certificados, con garantía de 12 meses y entrega en todo el país.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">
+          Comprar ahora →
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('promociones').scrollIntoView({behavior:'smooth'})">
+          Ver promociones
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" data-target="12000" data-suffix="K+">12K+</div>
+          <div class="lbl">Clientes felices</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-target="500" data-suffix="+">500+</div>
+          <div class="lbl">Modelos disponibles</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-target="12" data-suffix="">12</div>
+          <div class="lbl">Meses de garantía</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-phone-showcase">
+        <div class="float-el top-left">
+          <div class="fe-icon">⭐</div>
+          <div class="fe-text">4.9 / 5 estrellas</div>
+        </div>
+        <div class="float-el bottom-right">
+          <div class="fe-icon">🚚</div>
+          <div class="fe-text">Envío express</div>
+        </div>
+
+        <div class="phone-card left">
+          <img class="phone-img-real" src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=200&q=80" alt="Apple Watch SE" loading="lazy" />
+          <div class="phone-name">Apple Watch SE</div>
+          <div class="phone-price">$890.000</div>
+        </div>
+        <div class="phone-card main">
+          <span class="phone-badge">TOP VENTAS</span>
+          <img class="phone-img-real" src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=300&q=80" alt="iPhone 15 Pro" loading="lazy" />
+          <div class="phone-name">iPhone 15 Pro</div>
+          <div class="phone-price">$3.290.000</div>
+        </div>
+        <div class="phone-card right">
+          <img class="phone-img-real" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200&q=80" alt="Galaxy S24" loading="lazy" />
+          <div class="phone-name">Galaxy S24</div>
+          <div class="phone-price">$2.150.000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== CATEGORÍAS ================== -->
+  <section class="categories" aria-label="Categorías de productos">
+    <p class="section-label">Explorar</p>
+    <h2 class="section-title">Todas las <span>categorías</span></h2>
+    <div class="categories-grid" role="list">
+      <div class="cat-card active" onclick="filterByCategory('iphone', this)" role="listitem" tabindex="0">
+        <span class="cat-icon">📱</span>
+        <div class="cat-name">iPhone</div>
+        <div class="cat-count">48 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('samsung', this)" role="listitem" tabindex="0">
+        <span class="cat-icon">📲</span>
+        <div class="cat-name">Samsung</div>
+        <div class="cat-count">62 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('watch', this)" role="listitem" tabindex="0">
+        <span class="cat-icon">⌚</span>
+        <div class="cat-name">Apple Watch</div>
+        <div class="cat-count">24 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('ipad', this)" role="listitem" tabindex="0">
+        <span class="cat-icon">💻</span>
+        <div class="cat-name">iPad</div>
+        <div class="cat-count">18 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('otras', this)" role="listitem" tabindex="0">
+        <span class="cat-icon">🎧</span>
+        <div class="cat-name">Otras marcas</div>
+        <div class="cat-count">35 productos</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('sale', this)" role="listitem" tabindex="0">
+        <span class="cat-icon">🏷️</span>
+        <div class="cat-name">Saldos</div>
+        <div class="cat-count">20 productos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== FILTROS ================== -->
+  <div class="filters-bar" id="filters-bar" role="region" aria-label="Filtros de productos">
+    <div class="filter-group">
+      <span class="filter-label">Marca:</span>
+      <button class="filter-btn active" data-brand="todos" onclick="setFilter('brand', 'todos', this)">Todos</button>
+      <button class="filter-btn" data-brand="Apple" onclick="setFilter('brand', 'Apple', this)">Apple</button>
+      <button class="filter-btn" data-brand="Samsung" onclick="setFilter('brand', 'Samsung', this)">Samsung</button>
+      <button class="filter-btn" data-brand="Otras" onclick="setFilter('brand', 'Otras', this)">Otras</button>
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group">
+      <span class="filter-label">Precio:</span>
+      <button class="filter-btn active" data-price="todos" onclick="setFilter('price', 'todos', this)">Todos</button>
+      <button class="filter-btn" data-price="0-1500000" onclick="setFilter('price', '0-1500000', this)">Hasta $1.5M</button>
+      <button class="filter-btn" data-price="1500000-3000000" onclick="setFilter('price', '1500000-3000000', this)">$1.5M – $3M</button>
+      <button class="filter-btn" data-price="3000000-99999999" onclick="setFilter('price', '3000000-99999999', this)">Más de $3M</button>
+    </div>
+    <span class="filters-reset" onclick="resetFilters()" role="button" tabindex="0">✕ Limpiar filtros</span>
+  </div>
+
+  <!-- ================== PRODUCTOS ================== -->
+  <section class="products" id="productos" aria-label="Catálogo de productos">
+    <div class="products-header">
+      <div>
+        <p class="section-label">Catálogo</p>
+        <h2 class="section-title">Productos <span>destacados</span></h2>
+      </div>
+      <a href="#" class="see-all">Ver todos →</a>
+    </div>
+    <div class="products-grid" id="products-grid" role="list" aria-label="Lista de productos"></div>
+  </section>
+
+  <!-- ================== NOSOTROS ================== -->
+  <section class="nosotros" id="nosotros" aria-label="Sobre NEXCEL">
+    <div class="nosotros-img-wrap animate-on-scroll">
+      <img
+        src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80"
+        alt="Equipo NEXCEL en tienda"
+        loading="lazy"
+      />
+      <div class="nosotros-img-badge">Desde 2018 🇨🇴</div>
+    </div>
+    <div class="nosotros-content animate-on-scroll">
+      <p class="section-label">Quiénes somos</p>
+      <h2 class="section-title">La tecnología <span>al alcance de todos</span></h2>
+      <p class="nosotros-desc">
+        NEXCEL nació en Bogotá con una misión clara: hacer que la tecnología premium sea accesible para todos los colombianos. Somos especialistas en dispositivos reacondicionados certificados, con estándares de calidad que superan las expectativas del mercado.
+      </p>
+      <div class="nosotros-cards">
+        <div class="nosotros-card">
+          <div class="nosotros-card-icon">🎯</div>
+          <h4>Misión</h4>
+          <p>Democratizar el acceso a la tecnología premium mediante equipos reacondicionados de alta calidad con garantía real.</p>
+        </div>
+        <div class="nosotros-card">
+          <div class="nosotros-card-icon">🔭</div>
+          <h4>Visión</h4>
+          <p>Ser la tienda de tecnología más confiable de Colombia, líder en economía circular y sostenibilidad digital.</p>
+        </div>
+        <div class="nosotros-card">
+          <div class="nosotros-card-icon">💎</div>
+          <h4>Valores</h4>
+          <p>Transparencia, calidad sin compromiso, servicio al cliente excepcional y compromiso con el medio ambiente.</p>
+        </div>
+        <div class="nosotros-card">
+          <div class="nosotros-card-icon">🛡️</div>
+          <h4>Garantía real</h4>
+          <p>12 meses de garantía sin letra pequeña. Cubrimos fallas de hardware y damos soporte técnico gratuito.</p>
+        </div>
+      </div>
+      <div class="nosotros-stats">
+        <div class="ns-stat">
+          <div class="ns-num" data-count="12000" data-suffix="+">0</div>
+          <div class="ns-lbl">Clientes felices</div>
+        </div>
+        <div class="ns-stat">
+          <div class="ns-num" data-count="6" data-suffix="">0</div>
+          <div class="ns-lbl">Años de experiencia</div>
+        </div>
+        <div class="ns-stat">
+          <div class="ns-num" data-count="99" data-suffix="%">0</div>
+          <div class="ns-lbl">Satisfacción</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== PROMOCIONES ================== -->
+  <section class="promotions" id="promociones" aria-label="Promociones especiales">
+    <div class="products-header">
+      <div>
+        <p class="section-label">Ofertas</p>
+        <h2 class="section-title">Promociones <span>especiales</span></h2>
+      </div>
+    </div>
+    <div class="promos-grid">
+      <div class="promo-card big animate-on-scroll">
+        <div class="bg-glow"></div>
+        <span class="promo-emoji">📱</span>
+        <div class="promo-content">
+          <div class="promo-tag">⚡ Oferta del mes</div>
+          <div class="promo-title">iPhone 14 con hasta 30% OFF</div>
+          <div class="promo-desc">Solo por tiempo limitado. Equipos reacondicionados certificados con garantía incluida.</div>
+          <button class="promo-btn" onclick="filterByCategory('iphone', document.querySelector('.cat-card'))">Ver oferta →</button>
+        </div>
+      </div>
+      <div class="promos-right">
+        <div class="promo-card sm1 animate-on-scroll">
+          <div class="bg-glow"></div>
+          <span class="promo-emoji">⌚</span>
+          <div class="promo-content">
+            <div class="promo-tag">★ Apple Watch</div>
+            <div class="promo-title">Sin IVA este fin de semana</div>
+            <div class="promo-desc">En todos los modelos de Apple Watch.</div>
+            <button class="promo-btn" onclick="filterByCategory('watch', null)">Ver watches →</button>
+          </div>
+        </div>
+        <div class="promo-card sm2 animate-on-scroll">
+          <div class="bg-glow"></div>
+          <span class="promo-emoji">💚</span>
+          <div class="promo-content">
+            <div class="promo-tag">✓ Samsung Trade-in</div>
+            <div class="promo-title">Cambia tu equipo viejo</div>
+            <div class="promo-desc">Recibe hasta $300.000 por tu celular usado.</div>
+            <a href="https://wa.me/573001234567?text=Hola!%20Quiero%20info%20del%20Trade-in." target="_blank" rel="noopener" class="promo-btn">Más info →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== TESTIMONIOS ================== -->
+  <section class="testimonials" aria-label="Opiniones de clientes">
+    <div class="testimonials-header">
+      <div>
+        <p class="section-label">Clientes</p>
+        <h2 class="section-title" style="margin-bottom:0">Lo que dicen de <span>NEXCEL</span></h2>
+      </div>
+      <div class="testimonials-controls">
+        <button class="tctl-btn" id="tprev" aria-label="Anterior testimonio">←</button>
+        <button class="tctl-btn" id="tnext" aria-label="Siguiente testimonio">→</button>
+      </div>
+    </div>
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track" id="testimonials-track">
+
+        <article class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"Compré un iPhone 13 reacondicionado y quedé impresionado con la calidad. Llegó impecable, como nuevo. El servicio al cliente es excelente, respondieron todas mis dudas por WhatsApp al instante."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">👨</div>
+            <div>
+              <div class="tc-name">Andrés Martínez</div>
+              <div class="tc-location">📍 Medellín, Antioquia</div>
+              <div class="tc-product">iPhone 13 — Reacondicionado</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"El Galaxy S24 Ultra que compré llegó en perfectas condiciones. El precio fue increíble comparado a otros lugares. La garantía de 12 meses me dio mucha tranquilidad. ¡100% recomendados!"</p>
+          <div class="tc-author">
+            <div class="tc-avatar">👩</div>
+            <div>
+              <div class="tc-name">Valentina Ospina</div>
+              <div class="tc-location">📍 Bogotá, Cundinamarca</div>
+              <div class="tc-product">Galaxy S24 Ultra — Nuevo</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"Llevaba tiempo buscando un iPad Pro a buen precio. En NEXCEL lo encontré y el envío llegó rapidísimo a Cali. Todo súper profesional, la caja sellada, con factura y garantía. Muy feliz con la compra."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">👨‍💼</div>
+            <div>
+              <div class="tc-name">Carlos Piedrahita</div>
+              <div class="tc-location">📍 Cali, Valle del Cauca</div>
+              <div class="tc-product">iPad Pro 11" M4 — Nuevo</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"Mi Apple Watch Series 9 llegó en menos de 24 horas. Absolutamente increíble. El equipo perfectamente reacondicionado, sin un solo rasguño. Sin duda la mejor tienda de tecnología online de Colombia."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">👩‍🎓</div>
+            <div>
+              <div class="tc-name">Daniela Ríos</div>
+              <div class="tc-location">📍 Barranquilla, Atlántico</div>
+              <div class="tc-product">Apple Watch Series 9 — Reacondicionado</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="tc-stars">★★★★☆</div>
+          <p class="tc-text">"Excelente atención y producto de calidad. El Galaxy A55 que compré para mi mamá funciona perfecto. El proceso de compra por WhatsApp fue muy fácil y el asesor fue muy amable. Super recomendado."</p>
+          <div class="tc-author">
+            <div class="tc-avatar">👨‍👩‍👦</div>
+            <div>
+              <div class="tc-name">Sebastián Torres</div>
+              <div class="tc-location">📍 Bucaramanga, Santander</div>
+              <div class="tc-product">Galaxy A55 — Reacondicionado</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+    <div class="testimonials-dots" id="testimonials-dots" role="tablist" aria-label="Páginas de testimonios"></div>
+  </section>
+
+  <!-- ================== TRUST BADGES ================== -->
+  <div class="trust" role="list" aria-label="Por qué elegirnos">
+    <div class="trust-item" role="listitem">
+      <span class="trust-icon" aria-hidden="true">🛡️</span>
+      <div class="trust-text">
+        <strong>Garantía 12 meses</strong>
+        <span>En todos los equipos, sin letra pequeña.</span>
+      </div>
+    </div>
+    <div class="trust-item" role="listitem">
+      <span class="trust-icon" aria-hidden="true">🚚</span>
+      <div class="trust-text">
+        <strong>Envío gratis +$500k</strong>
+        <span>Entregamos en todo el país.</span>
+      </div>
+    </div>
+    <div class="trust-item" role="listitem">
+      <span class="trust-icon" aria-hidden="true">💳</span>
+      <div class="trust-text">
+        <strong>Hasta 24 cuotas</strong>
+        <span>Paga con tarjeta sin interés.</span>
+      </div>
+    </div>
+    <div class="trust-item" role="listitem">
+      <span class="trust-icon" aria-hidden="true">✅</span>
+      <div class="trust-text">
+        <strong>Equipos certificados</strong>
+        <span>Revisados por técnicos especializados.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== MAPA ================== -->
+  <section class="mapa-section" id="contacto" aria-label="Dónde encontrarnos">
+    <p class="section-label">Visítanos</p>
+    <h2 class="section-title">Nuestra <span>tienda física</span></h2>
+    <p class="section-sub">Te atendemos personalmente de lunes a sábado de 9am a 7pm.</p>
+    <div class="mapa-wrap">
+      <div class="mapa-info animate-on-scroll">
+        <h4>📍 NEXCEL Bogotá</h4>
+        <div class="mapa-dato">
+          <span class="mapa-dato-icon">📍</span>
+          <div class="mapa-dato-text">
+            <strong>Dirección</strong>
+            <span>Calle 72 #10-34, Chapinero, Bogotá D.C.</span>
+          </div>
+        </div>
+        <div class="mapa-dato">
+          <span class="mapa-dato-icon">📞</span>
+          <div class="mapa-dato-text">
+            <strong>Teléfono</strong>
+            <span>+57 300 123 4567</span>
+          </div>
+        </div>
+        <div class="mapa-dato">
+          <span class="mapa-dato-icon">✉️</span>
+          <div class="mapa-dato-text">
+            <strong>Correo</strong>
+            <span>hola@nexcel.co</span>
+          </div>
+        </div>
+        <div class="mapa-dato">
+          <span class="mapa-dato-icon">🕐</span>
+          <div class="mapa-dato-text">
+            <strong>Horario</strong>
+            <span>Lun – Sáb: 9:00 am – 7:00 pm<br>Dom: 10:00 am – 4:00 pm</span>
+          </div>
+        </div>
+        <a href="https://wa.me/573001234567?text=Hola!%20Quiero%20ir%20a%20la%20tienda%20física%20de%20NEXCEL." target="_blank" rel="noopener" class="mapa-wa-btn">
+          💬 Agendar visita por WhatsApp
+        </a>
+      </div>
+
+      <!-- Google Maps embed — reemplaza el src con tu ubicación real -->
+      <div class="mapa-iframe-wrap animate-on-scroll">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.7636447793826!2d-74.0628929!3d4.6631677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f99a7c3ee1e4b%3A0x0!2zNMKwMzknNDcuNCJOIDc0wrAwMycyNi40Ilc!5e0!3m2!1ses!2sco!4v1699999999999"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación NEXCEL en Google Maps"
+          aria-label="Mapa de ubicación de NEXCEL"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== NEWSLETTER ================== -->
+  <section class="newsletter" aria-label="Suscripción de newsletter">
+    <p class="section-label" style="margin-bottom:12px">Mantente informado</p>
+    <h2 class="section-title">Suscríbete y recibe<br><span>ofertas exclusivas</span></h2>
+    <p>Entérate primero de descuentos, lanzamientos y promociones especiales.</p>
+    <div class="newsletter-form" role="form">
+      <input type="email" placeholder="tu@correo.com" id="email-input" aria-label="Tu correo electrónico" />
+      <button onclick="subscribeNewsletter()">Suscribirse</button>
+    </div>
+  </section>
+
+  <!-- ================== FOOTER ================== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">NEX<span>CEL</span></div>
+        <p>La mejor tecnología seminueva y nueva al mejor precio. Equipos certificados con garantía de 12 meses y servicio al cliente de primera.</p>
+        <div class="social-links">
+          <a href="https://instagram.com/nexcel.co" class="social-link" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener">📸</a>
+          <a href="https://facebook.com/nexcelco" class="social-link" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener">👥</a>
+          <a href="https://tiktok.com/@nexcel" class="social-link" title="TikTok" aria-label="TikTok" target="_blank" rel="noopener">🎵</a>
+          <a href="https://wa.me/573001234567" class="social-link" title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#productos">iPhone</a></li>
+          <li><a href="#productos">Samsung</a></li>
+          <li><a href="#productos">Apple Watch</a></li>
+          <li><a href="#productos">iPad</a></li>
+          <li><a href="#productos">Otras marcas</a></li>
+          <li><a href="#productos">Saldos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Información</h4>
+        <ul>
+          <li><a href="#nosotros">¿Quiénes somos?</a></li>
+          <li><a href="#">Métodos de pago</a></li>
+          <li><a href="#contacto">Tiendas físicas</a></li>
+          <li><a href="#">Política de garantía</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#contacto">📍 Bogotá, Colombia</a></li>
+          <li><a href="tel:+573001234567">📞 +57 300 123 4567</a></li>
+          <li><a href="mailto:hola@nexcel.co">✉️ hola@nexcel.co</a></li>
+          <li><a href="https://wa.me/573001234567" target="_blank" rel="noopener">💬 WhatsApp</a></li>
+          <li><a href="#contacto">🕐 Lun–Sáb 9am–7pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <a href="#">NEXCEL</a>. Todos los derechos reservados. Diseñado con ♥ en Colombia.</p>
+      <div class="footer-payment" aria-label="Métodos de pago aceptados">
+        <span class="pay-badge">VISA</span>
+        <span class="pay-badge">MC</span>
+        <span class="pay-badge">PSE</span>
+        <span class="pay-badge">Nequi</span>
+        <span class="pay-badge">Daviplata</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+    JAVASCRIPT PRINCIPAL
+    ================================================================
+
+    📌 GUÍA RÁPIDA DE PERSONALIZACIÓN:
+
+    1. CAMBIAR NÚMERO DE WHATSAPP:
+       Busca y reemplaza "573001234567" por tu número real (sin + ni espacios)
+       Ejemplo: 573154561234 para +57 315 456 1234
+
+    2. AGREGAR O EDITAR PRODUCTOS:
+       Ve al array "products" más abajo. Cada objeto tiene:
+       {
+         id: número único,
+         brand: "Apple" | "Samsung" | cualquier marca,
+         name: "Nombre del producto",
+         price: "$1.290.000"  ← precio formateado para mostrar
+         rawPrice: 1290000    ← precio en número para cálculos
+         old: "$1.500.000"    ← precio tachado (null si no aplica)
+         img: "URL de imagen" ← preferiblemente cuadrada 400x400
+         tag: "new" | "sale" | "refurb",
+         stars: 1-5,
+         reviews: número de reseñas,
+         cat: "iphone" | "samsung" | "watch" | "ipad" | "otras"
+       }
+
+    3. CAMBIAR IMÁGENES:
+       Reemplaza las URLs de img con imágenes reales. Usa:
+       - Unsplash: https://images.unsplash.com/photo-ID?w=400&q=80
+       - Tu propio servidor
+       - Cloudinary, Imgix, etc.
+
+    4. AJUSTAR PRECIO DE ENVÍO GRATIS:
+       Busca "500000" en el JS y ajusta al valor deseado.
+  ================================================================ -->
+  <script>
+    // ════════════════════════════════════════════════════════════
+    //  CONFIGURACIÓN GLOBAL — editar aquí
+    // ════════════════════════════════════════════════════════════
+
+    /** ⚠️ CAMBIAR por tu número real sin + ni espacios */
+    const WA_NUMBER = '573001234567';
+
+    /** Saludo inicial del pedido por WhatsApp */
+    const WA_GREETING = 'Hola NEXCEL! 👋 Quiero realizar el siguiente pedido:';
+
+    // ════════════════════════════════════════════════════════════
+    //  CATÁLOGO DE PRODUCTOS
+    //  Para agregar un producto nuevo, copia un objeto y edita sus datos.
+    // ════════════════════════════════════════════════════════════
+    const products = [
+      {
+        id: 1,
+        brand: 'Apple',
+        name: 'iPhone 15 Pro Max',
+        price: '$4.890.000',
+        rawPrice: 4890000,
+        old: '$5.500.000',
+        img: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=80',
+        tag: 'new',
+        stars: 5,
+        reviews: 128,
+        cat: 'iphone'
+      },
+      {
+        id: 2,
+        brand: 'Apple',
+        name: 'iPhone 14',
+        price: '$2.490.000',
+        rawPrice: 2490000,
+        old: '$3.100.000',
+        img: 'https://images.unsplash.com/photo-1660157027411-0f4cfa8eec5f?w=400&q=80',
+        tag: 'sale',
+        stars: 5,
+        reviews: 97,
+        cat: 'iphone'
+      },
+      {
+        id: 3,
+        brand: 'Samsung',
+        name: 'Galaxy S24 Ultra',
+        price: '$4.190.000',
+        rawPrice: 4190000,
+        old: '$5.000.000',
+        img: 'https://images.unsplash.com/photo-1702416032078-2b25a5fc1c8e?w=400&q=80',
+        tag: 'new',
+        stars: 4,
+        reviews: 84,
+        cat: 'samsung'
+      },
+      {
+        id: 4,
+        brand: 'Samsung',
+        name: 'Galaxy A55',
+        price: '$1.290.000',
+        rawPrice: 1290000,
+        old: null,
+        img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80',
+        tag: 'refurb',
+        stars: 4,
+        reviews: 61,
+        cat: 'samsung'
+      },
+      {
+        id: 5,
+        brand: 'Apple',
+        name: 'Apple Watch Series 9',
+        price: '$1.890.000',
+        rawPrice: 1890000,
+        old: '$2.200.000',
+        img: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80',
+        tag: 'sale',
+        stars: 5,
+        reviews: 43,
+        cat: 'watch'
+      },
+      {
+        id: 6,
+        brand: 'Apple',
+        name: 'iPad Pro 11" M4',
+        price: '$4.590.000',
+        rawPrice: 4590000,
+        old: null,
+        img: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=80',
+        tag: 'new',
+        stars: 5,
+        reviews: 32,
+        cat: 'ipad'
+      },
+      {
+        id: 7,
+        brand: 'Apple',
+        name: 'iPhone 13',
+        price: '$1.790.000',
+        rawPrice: 1790000,
+        old: '$2.400.000',
+        img: 'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=400&q=80',
+        tag: 'sale',
+        stars: 4,
+        reviews: 210,
+        cat: 'iphone'
+      },
+      {
+        id: 8,
+        brand: 'Samsung',
+        name: 'Galaxy Z Flip5',
+        price: '$3.290.000',
+        rawPrice: 3290000,
+        old: '$3.900.000',
+        img: 'https://images.unsplash.com/photo-1690207317552-65c48e949bcb?w=400&q=80',
+        tag: 'refurb',
+        stars: 4,
+        reviews: 55,
+        cat: 'samsung'
+      },
+    ];
+
+    // ════════════════════════════════════════════════════════════
+    //  CARRITO — Con persistencia en localStorage
+    // ════════════════════════════════════════════════════════════
+
+    /** Carga el carrito del localStorage (sobrevive recargas) */
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem('nexcel_cart');
+        return saved ? JSON.parse(saved) : [];
+      } catch { return []; }
+    }
+
+    /** Guarda el carrito en localStorage */
+    function saveCart() {
+      try { localStorage.setItem('nexcel_cart', JSON.stringify(cart)); } catch(e) {}
+    }
+
+    let cart = loadCart(); // ← array de { product, qty }
+
+    // Helpers
+    const getCartItem  = id => cart.find(c => c.product.id === id);
+    const getTotalItems = () => cart.reduce((s, c) => s + c.qty, 0);
+    const getTotalPrice = () => cart.reduce((s, c) => s + c.product.rawPrice * c.qty, 0);
+    const formatPrice  = n  => '$' + n.toLocaleString('es-CO');
+
+    /** Actualiza el badge del ícono del carrito */
+    function updateCartBadges() {
+      const total = getTotalItems();
+      const badge = document.getElementById('cart-count');
+      badge.textContent = total;
+      badge.setAttribute('aria-label', `${total} productos en carrito`);
+      document.getElementById('cart-sidebar-count').textContent = total;
+      // Animación del badge
+      badge.classList.remove('bump');
+      void badge.offsetWidth; // reflow
+      badge.classList.add('bump');
+    }
+
+    /** Renderiza los items del carrito en el sidebar */
+    function renderCart() {
+      const list    = document.getElementById('cart-items-list');
+      const foot    = document.getElementById('cart-footer');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="cart-empty">
+            <div class="empty-icon">🛒</div>
+            <p>Tu carrito está vacío.<br>¡Agrega productos para empezar!</p>
+          </div>`;
+        foot.style.display = 'none';
+        return;
+      }
+
+      foot.style.display = 'block';
+      totalEl.textContent = formatPrice(getTotalPrice());
+
+      list.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <img class="ci-img" src="${c.product.img}" alt="${c.product.name}" loading="lazy"
+               onerror="this.style.display='none'" />
+          <div class="ci-info">
+            <div class="ci-brand">${c.product.brand}</div>
+            <div class="ci-name">${c.product.name}</div>
+            <div class="ci-price">${c.product.price}</div>
+          </div>
+          <div class="ci-qty">
+            <button onclick="changeQty(${c.product.id}, -1)" aria-label="Reducir cantidad">−</button>
+            <span aria-label="Cantidad: ${c.qty}">${c.qty}</span>
+            <button onclick="changeQty(${c.product.id}, 1)" aria-label="Aumentar cantidad">+</button>
+          </div>
+          <button class="ci-remove" onclick="removeFromCart(${c.product.id})" aria-label="Eliminar ${c.product.name}">🗑</button>
+        </div>
+      `).join('');
+    }
+
+    /** Agrega un producto al carrito */
+    function addToCart(id, btnEl) {
+      const p = products.find(x => x.id === id);
+      const existing = getCartItem(id);
+      if (existing) { existing.qty++; }
+      else { cart.push({ product: p, qty: 1 }); }
+
+      saveCart();          // ← persiste en localStorage
+      updateCartBadges();
+      openCart();
+
+      // Feedback visual en el botón
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = '✓ Agregado';
+        btnEl.style.background = '#22c55e';
+        btnEl.style.color = '#fff';
+        btnEl.disabled = true;
+        setTimeout(() => {
+          btnEl.textContent = orig;
+          btnEl.style.background = '';
+          btnEl.style.color = '';
+          btnEl.disabled = false;
+        }, 1400);
+      }
+    }
+
+    /** Cambia la cantidad de un producto */
+    function changeQty(id, delta) {
+      const item = getCartItem(id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) removeFromCart(id);
+      else { saveCart(); updateCartBadges(); renderCart(); }
+    }
+
+    /** Elimina un producto del carrito */
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.product.id !== id);
+      saveCart();
+      updateCartBadges();
+      renderCart();
+    }
+
+    /** Abre el carrito lateral */
+    function openCart() {
+      renderCart();
+      document.getElementById('cart-sidebar').classList.add('open');
+      document.getElementById('cart-overlay').classList.add('open');
+    }
+
+    /** Cierra el carrito lateral */
+    function closeCart() {
+      document.getElementById('cart-sidebar').classList.remove('open');
+      document.getElementById('cart-overlay').classList.remove('open');
+    }
+
+    document.getElementById('cart-btn').addEventListener('click', openCart);
+    document.getElementById('cart-close').addEventListener('click', closeCart);
+    document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+    // ════════════════════════════════════════════════════════════
+    //  WHATSAPP DINÁMICO
+    //  Genera un mensaje profesional con el detalle del pedido
+    // ════════════════════════════════════════════════════════════
+
+    /**
+     * Construye el mensaje de WhatsApp con el pedido completo
+     * y abre WhatsApp con el mensaje prellenado.
+     */
+    function sendOrderViaWhatsApp() {
+      if (cart.length === 0) {
+        alert('Tu carrito está vacío. Agrega productos primero.');
+        return;
+      }
+
+      // Líneas de detalle de cada producto
+      const itemLines = cart
+        .map(c => `  • ${c.product.name} x${c.qty} → ${c.product.price} c/u`)
+        .join('\n');
+
+      // Calcular ahorro si hay precios tachados
+      const savings = cart.reduce((s, c) => {
+        if (c.product.old) {
+          const oldVal = parseInt(c.product.old.replace(/[$.,]/g, '')) / 100;
+          return s + (oldVal - c.product.rawPrice) * c.qty;
+        }
+        return s;
+      }, 0);
+      const savingsLine = savings > 0 ? `\n💰 Ahorro total: ${formatPrice(savings)}` : '';
+
+      const message =
+        `${WA_GREETING}\n\n` +
+        `📋 *DETALLE DEL PEDIDO:*\n${itemLines}\n\n` +
+        `💵 *Total: ${formatPrice(getTotalPrice())}*${savingsLine}\n\n` +
+        `📦 Incluye garantía de 12 meses en todos los equipos\n\n` +
+        `Por favor confirmar:\n` +
+        `• 📍 Ciudad de entrega:\n` +
+        `• 💳 Método de pago preferido:\n` +
+        `• 📛 Nombre completo:`;
+
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    // Asignar a ambos botones del carrito
+    document.getElementById('checkout-btn').addEventListener('click', sendOrderViaWhatsApp);
+    document.getElementById('cart-wa-btn').addEventListener('click', sendOrderViaWhatsApp);
+
+    // ════════════════════════════════════════════════════════════
+    //  USUARIO MODAL
+    // ════════════════════════════════════════════════════════════
+    document.getElementById('user-btn').addEventListener('click', () => {
+      document.getElementById('user-modal-overlay').classList.add('open');
+    });
+    document.getElementById('modal-close').addEventListener('click', () => {
+      document.getElementById('user-modal-overlay').classList.remove('open');
+    });
+    document.getElementById('user-modal-overlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+    });
+
+    function switchTab(tab) {
+      document.querySelectorAll('.modal-tab').forEach((t, i) => {
+        t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1));
+      });
+      document.getElementById('pane-login').classList.toggle('active', tab === 'login');
+      document.getElementById('pane-register').classList.toggle('active', tab === 'register');
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  BÚSQUEDA EN TIEMPO REAL
+    // ════════════════════════════════════════════════════════════
+
+    function doSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return [];
+      return products.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.cat.toLowerCase().includes(q)
+      );
+    }
+
+    /** Renderiza el dropdown de búsqueda */
+    function renderSearchDropdown(results, container) {
+      if (results.length === 0) {
+        container.innerHTML = `<div class="search-no-results">No se encontraron productos 🔍</div>`;
+      } else {
+        container.innerHTML = results.slice(0, 6).map(p => `
+          <div class="search-result-item" onclick="handleSearchSelect(${p.id})" role="option" tabindex="0">
+            <img class="search-result-img" src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />
+            <div class="search-result-info">
+              <div class="sri-name">${p.name}</div>
+              <div class="sri-price">${p.price}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function handleSearchSelect(id) {
+      // Scroll a productos y filtrar por ese id
+      document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+      renderProducts([products.find(p => p.id === id)]);
+      document.getElementById('search-dropdown').classList.remove('open');
+      document.getElementById('nav-search-input').value = '';
+    }
+
+    // Event listener búsqueda desktop
+    const navSearchInput = document.getElementById('nav-search-input');
+    const searchDropdown = document.getElementById('search-dropdown');
+
+    navSearchInput.addEventListener('input', () => {
+      const q = navSearchInput.value.trim();
+      if (!q) { searchDropdown.classList.remove('open'); return; }
+      const results = doSearch(q);
+      renderSearchDropdown(results, searchDropdown);
+      searchDropdown.classList.add('open');
+      // También filtra los productos en pantalla en tiempo real
+      renderProducts(results.length ? results : products);
+      document.getElementById('productos').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Event listener búsqueda móvil
+    document.getElementById('mobile-search-input').addEventListener('input', function() {
+      const results = doSearch(this.value);
+      if (results.length) {
+        renderProducts(results);
+        document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Cerrar dropdown al hacer clic afuera
+    document.addEventListener('click', e => {
+      if (!document.getElementById('nav-search-wrap').contains(e.target)) {
+        searchDropdown.classList.remove('open');
+      }
+    });
+
+    // ════════════════════════════════════════════════════════════
+    //  FILTROS PROFESIONALES
+    // ════════════════════════════════════════════════════════════
+
+    let activeFilters = { cat: 'todos', brand: 'todos', price: 'todos' };
+
+    function setFilter(type, value, btn) {
+      activeFilters[type] = value;
+      // Actualizar estilos de botones del grupo
+      const group = btn ? btn.closest('.filter-group') : null;
+      if (group) group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyAllFilters();
+    }
+
+    function filterByCategory(cat, cardEl) {
+      activeFilters.cat = cat;
+      document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+      if (cardEl) cardEl.classList.add('active');
+      applyAllFilters();
+      document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function applyAllFilters() {
+      let result = [...products];
+
+      // Filtro categoría
+      if (activeFilters.cat !== 'todos') {
+        if (activeFilters.cat === 'sale') {
+          result = result.filter(p => p.tag === 'sale');
+        } else {
+          result = result.filter(p => p.cat === activeFilters.cat);
+        }
+      }
+
+      // Filtro marca
+      if (activeFilters.brand !== 'todos') {
+        result = result.filter(p => {
+          if (activeFilters.brand === 'Otras') return p.brand !== 'Apple' && p.brand !== 'Samsung';
+          return p.brand === activeFilters.brand;
+        });
+      }
+
+      // Filtro precio
+      if (activeFilters.price !== 'todos') {
+        const [min, max] = activeFilters.price.split('-').map(Number);
+        result = result.filter(p => p.rawPrice >= min && p.rawPrice <= max);
+      }
+
+      renderProducts(result);
+    }
+
+    function resetFilters() {
+      activeFilters = { cat: 'todos', brand: 'todos', price: 'todos' };
+      // Reset visual de botones
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('[data-brand="todos"], [data-price="todos"]').forEach(b => b.classList.add('active'));
+      document.querySelectorAll('.cat-card').forEach((c, i) => c.classList.toggle('active', i === 0));
+      navSearchInput.value = '';
+      searchDropdown.classList.remove('open');
+      renderProducts(products);
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  RENDER DE PRODUCTOS
+    // ════════════════════════════════════════════════════════════
+
+    function starsHTML(n) {
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+    function tagLabel(t) {
+      return { new: 'Nuevo', sale: 'Oferta', refurb: 'Reacond.' }[t] || t;
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById('products-grid');
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = `
+          <div class="no-results">
+            <div class="nr-icon">🔍</div>
+            <p>No encontramos productos con ese filtro.<br>Intenta con otros criterios.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <article class="product-card" role="listitem" aria-label="${p.name}">
+          <div class="product-img">
+            <span class="product-tag ${p.tag}">${tagLabel(p.tag)}</span>
+            <button class="product-wishlist" onclick="toggleWishlist(this, ${p.id})" aria-label="Agregar a favoritos">♡</button>
+            <img
+              class="product-img-real"
+              src="${p.img}"
+              alt="${p.name} — ${p.brand}"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80'"
+            />
+          </div>
+          <div class="product-info">
+            <div class="product-brand">${p.brand}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-rating">
+              <span class="stars" aria-label="${p.stars} de 5 estrellas">${starsHTML(p.stars)}</span>
+              <span class="rating-count">(${p.reviews})</span>
+            </div>
+            <div class="product-price-row">
+              <div>
+                <div class="product-price">${p.price}</div>
+                ${p.old ? `<div class="product-old-price">${p.old}</div>` : ''}
+              </div>
+              <button class="add-cart-btn" onclick="addToCart(${p.id}, this)">+ Carrito</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Render inicial
+    renderCart();
+    renderProducts(products);
+    updateCartBadges();
+
+    // ════════════════════════════════════════════════════════════
+    //  WISHLIST
+    // ════════════════════════════════════════════════════════════
+
+    function toggleWishlist(btn, id) {
+      const isActive = btn.classList.toggle('active');
+      btn.textContent = isActive ? '♥' : '♡';
+
+      // Guardar wishlist en localStorage
+      let wishlist = JSON.parse(localStorage.getItem('nexcel_wishlist') || '[]');
+      if (isActive) { if (!wishlist.includes(id)) wishlist.push(id); }
+      else { wishlist = wishlist.filter(w => w !== id); }
+      localStorage.setItem('nexcel_wishlist', JSON.stringify(wishlist));
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  TESTIMONIOS SLIDER
+    // ════════════════════════════════════════════════════════════
+
+    const track     = document.getElementById('testimonials-track');
+    const dotsWrap  = document.getElementById('testimonials-dots');
+    let tCurrentIdx = 0;
+
+    function getVisibleSlides() {
+      return window.innerWidth <= 500 ? 1 : window.innerWidth <= 960 ? 2 : 3;
+    }
+
+    function getMaxIdx() {
+      const cards = track.querySelectorAll('.testimonial-card');
+      return Math.max(0, cards.length - getVisibleSlides());
+    }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      const max = getMaxIdx();
+      for (let i = 0; i <= max; i++) {
+        const d = document.createElement('button');
+        d.className = 'tdot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', `Testimonio ${i + 1}`);
+        d.addEventListener('click', () => goToSlide(i));
+        dotsWrap.appendChild(d);
+      }
+    }
+
+    function goToSlide(idx) {
+      tCurrentIdx = Math.max(0, Math.min(idx, getMaxIdx()));
+      const cardWidth = track.querySelector('.testimonial-card').offsetWidth + 20; // gap
+      track.style.transform = `translateX(-${tCurrentIdx * cardWidth}px)`;
+      dotsWrap.querySelectorAll('.tdot').forEach((d, i) => d.classList.toggle('active', i === tCurrentIdx));
+    }
+
+    document.getElementById('tprev').addEventListener('click', () => goToSlide(tCurrentIdx - 1));
+    document.getElementById('tnext').addEventListener('click', () => goToSlide(tCurrentIdx + 1));
+
+    // Auto-slide cada 5 segundos
+    let tAutoPlay = setInterval(() => {
+      const nextIdx = tCurrentIdx >= getMaxIdx() ? 0 : tCurrentIdx + 1;
+      goToSlide(nextIdx);
+    }, 5000);
+
+    // Pausa en hover
+    track.addEventListener('mouseenter', () => clearInterval(tAutoPlay));
+    track.addEventListener('mouseleave', () => {
+      tAutoPlay = setInterval(() => {
+        const nextIdx = tCurrentIdx >= getMaxIdx() ? 0 : tCurrentIdx + 1;
+        goToSlide(nextIdx);
+      }, 5000);
+    });
+
+    buildDots();
+    window.addEventListener('resize', () => { buildDots(); goToSlide(0); });
+
+    // ════════════════════════════════════════════════════════════
+    //  CHATBOT
+    // ════════════════════════════════════════════════════════════
+
+    const botReplies = {
+      'ver promociones':      '🔥 ¡Tenemos descuentos hasta el 30%! Revisa la sección de Promociones o escríbenos por WhatsApp para más detalles.',
+      '¿tienen garantía?':    '🛡️ ¡Claro! Todos nuestros equipos tienen garantía de 12 meses. Cubrimos fallas de hardware, sin letra pequeña.',
+      'métodos de pago':      '💳 Aceptamos Visa, Mastercard, PSE, Nequi y Daviplata. ¡Hasta 24 cuotas sin interés con tarjetas!',
+      'hablar con un asesor': `👋 Con gusto te conecto. Haz clic aquí 👉 <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700;">WhatsApp NEXCEL</a> y un asesor te atiende al instante.`,
+    };
+    const defaultReplies = [
+      '¡Hola! Soy NexBot 🤖 ¿En qué te puedo ayudar?',
+      'Mmm, no estoy seguro de eso. ¿Te conecto con un asesor por WhatsApp?',
+      `Para más info escríbenos a <a href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700;">WhatsApp</a>. ¡Respondemos al instante! 💬`,
+    ];
+    let defaultIdx = 1;
+    let chatOpen   = false;
+
+    function appendMsg(text, type) {
+      const msgs = document.getElementById('chatbot-messages');
+      const div  = document.createElement('div');
+      div.className = `chat-msg ${type}`;
+      div.innerHTML = text;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function showTyping() {
+      const msgs = document.getElementById('chatbot-messages');
+      const t = document.createElement('div');
+      t.className = 'typing-indicator'; t.id = 'typing';
+      t.innerHTML = '<span></span><span></span><span></span>';
+      msgs.appendChild(t);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+    function hideTyping() {
+      const t = document.getElementById('typing');
+      if (t) t.remove();
+    }
+
+    function botRespond(userText) {
+      showTyping();
+      setTimeout(() => {
+        hideTyping();
+        const key   = userText.toLowerCase().trim();
+        const reply = botReplies[key] || defaultReplies[Math.min(defaultIdx++, defaultReplies.length - 1)];
+        appendMsg(reply, 'bot');
+      }, 900);
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatbot-input');
+      const text  = input.value.trim();
+      if (!text) return;
+      appendMsg(text, 'user');
+      input.value = '';
+      botRespond(text);
+    }
+
+    function sendQuick(text) {
+      appendMsg(text, 'user');
+      botRespond(text);
+    }
+
+    document.getElementById('chat-float-btn').addEventListener('click', () => {
+      chatOpen = !chatOpen;
+      const win = document.getElementById('chatbot-window');
+      win.classList.toggle('open', chatOpen);
+      if (chatOpen && document.getElementById('chatbot-messages').children.length === 0) {
+        setTimeout(() => appendMsg('¡Hola! 👋 Soy <strong>NexBot</strong>, el asistente de NEXCEL. ¿En qué te puedo ayudar hoy?', 'bot'), 400);
+      }
+    });
+    document.getElementById('chatbot-close').addEventListener('click', () => {
+      chatOpen = false;
+      document.getElementById('chatbot-window').classList.remove('open');
+    });
+
+    // ════════════════════════════════════════════════════════════
+    //  HAMBURGER / MOBILE MENU
+    // ════════════════════════════════════════════════════════════
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.remove('open');
+    }
+    document.getElementById('hamburger-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('open');
+    });
+    document.getElementById('close-menu').addEventListener('click', closeMobileMenu);
+
+    // ════════════════════════════════════════════════════════════
+    //  NEWSLETTER
+    // ════════════════════════════════════════════════════════════
+    function subscribeNewsletter() {
+      const input = document.getElementById('email-input');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(input.value)) {
+        input.style.borderColor = '#e53935';
+        input.focus();
+        setTimeout(() => input.style.borderColor = '', 1500);
+        return;
+      }
+      input.value = '¡Gracias! Revisa tu correo 🎉';
+      input.disabled = true;
+    }
+
+    // ════════════════════════════════════════════════════════════
+    //  ESTADÍSTICAS ANIMADAS (Intersection Observer)
+    // ════════════════════════════════════════════════════════════
+
+    function animateCount(el, target, suffix) {
+      const duration = 1800;
+      const start    = Date.now();
+      const startVal = 0;
+
+      function update() {
+        const elapsed = Date.now() - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // easing: ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startVal + eased * (target - startVal));
+
+        if (target >= 1000) {
+          el.textContent = (current / 1000).toFixed(current < target ? 1 : 0) + 'K' + suffix;
+        } else {
+          el.textContent = current + suffix;
+        }
+
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Observar estadísticas de "Nosotros"
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const count  = parseInt(el.dataset.count);
+          const suffix = el.dataset.suffix || '';
+          animateCount(el, count, suffix);
+          statsObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.ns-num[data-count]').forEach(el => statsObserver.observe(el));
+
+    // ════════════════════════════════════════════════════════════
+    //  ANIMATE ON SCROLL (secciones)
+    // ════════════════════════════════════════════════════════════
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger para hijos
+          entry.target.style.transitionDelay = `${i * 0.08}s`;
+          entry.target.classList.add('visible');
+          scrollObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => scrollObserver.observe(el));
+  </script>
+</body>
+</html>
